@@ -1,0 +1,20 @@
+- file: main_screen
+  title: Blocking status
+- file: host_sources
+  title: Hosts sources
+- file: preferences
+  title: Preferences
+- file: update_screen
+  title: Automatic updates
+- file: root_blocker
+  title: Root settings
+- file: backup_restore
+  title: Backup and restore
+- file: dns_requests
+  title: DNS request log
+- file: help_screen
+  title: Help and tips
+- file: support_screen
+  title: Support
+- file: changelog_screen
+  title: Changelog

@@ -1,35 +1,13 @@
-import { createReadStream, writeFile } from "node:fs";
-import { createInterface } from "node:readline";
-import { compareIcann } from "./domain.js";
-import { parse, format } from "./hosts.js";
+import { readFile, writeFile } from "node:fs/promises";
+import { compare } from "./domain.js";
+import { parseHosts, format } from "./hosts.js";
 
-// Configuration
-const CONFIG = {
-    hostsFile: "../hosts.txt",
-    formattedHostsFile: "../formatted-hosts.txt"
-};
+const text = (await readFile(new URL("../hosts.txt", import.meta.url), "utf8")).replaceAll("\r\n", "\n");
+const records = parseHosts(text, { allowZero: true });
+records.sort((a, b) => compare(a.domain.icann, b.domain.icann));
 
-const sourceDomains = [];
-
-const rl = createInterface({
-    input: createReadStream(CONFIG.hostsFile),
-    crlfDelay: Infinity
-});
-
-rl.on("line", (line) => {
-    const domain = parse(line);
-    if (domain) {
-        sourceDomains.push(domain);
-    }
-}).on("close", () => {
-    sourceDomains.sort(compareIcann);
-    const content = format(sourceDomains);
-    
-    writeFile(CONFIG.formattedHostsFile, content, (err) => {
-        if (err) {
-            console.error(`Error writing file: ${err.message}`);
-            process.exit(1);
-        }
-        console.log(`Hosts formatted: ${sourceDomains.length} entries`);
-    });
-});
+// Keep the license, contributor credits and localhost records above the first group.
+const header = text.split(/^# \[/m, 1)[0].trimEnd();
+if (header === text.trimEnd()) throw new Error("Missing hosts group headers.");
+await writeFile(new URL("../formatted-hosts.txt", import.meta.url), header + "\n" + format(records));
+console.log(`Formatted ${records.length} entries in formatted-hosts.txt.`);

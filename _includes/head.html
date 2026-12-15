@@ -1,41 +1,19 @@
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#b71c1c">
-
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }} - Open Source Ad Blocker for Android{% endif %}</title>
-  <meta name="description"
-    content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <meta name="keywords" content="AdAway, ad blocker, Android, open source, hosts file, privacy, no ads, root, VPN">
-
-  <!-- Social: Twitter -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta name="twitter:description"
-    content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <meta property="twitter:image:src" content="{{ site.url }}/assets/img/adaway.png">
-
-  <!-- Social: Facebook / Open Graph -->
-  <meta property="og:url"
-    content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:image" content="{{ site.baseurl }}/assets/img/adaway.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:description"
-    content="{% if page.description %}{{ page.description | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <meta property="og:site_name" content="{{ site.title }}">
-
-  <!-- Favicon -->
-  <link rel="shortcut icon" href="{{site.baseurl}}/favicon.ico" type="image/x-icon" />
-  <link rel="icon" type="image/png" sizes="32x32" href="{{site.baseurl}}/assets/img/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="{{site.baseurl}}/assets/img/favicon-16x16.png">
-
-  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-
-  <link rel="stylesheet" href="{{ "/css/all.css" | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="stylesheet" href="{{ "/css/barlow.css" | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="stylesheet" href="{{ "/css/splide-default.min.css" | prepend: site.baseurl }}">
-  {% seo %}
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; connect-src 'self'; form-action 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="{{ '/assets/img/logo.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/adaway.png' | relative_url }}">
+  <link rel="preload" href="{{ '/fonts/barlow-v4-latin-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  {% capture metadata %}{% seo %}{% endcapture %}
+  {{ metadata | strip }}
+  {% comment %}GitHub Pages still uses jekyll-seo-tag 2.8.{% endcomment %}
+  {% unless metadata contains 'twitter:description' %}
+    <meta name="twitter:description" content="{{ page.description | default: site.description | escape }}">
+  {% endunless %}
 </head>

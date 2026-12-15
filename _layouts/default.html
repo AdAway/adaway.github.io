@@ -1,17 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-US">
-{% include head.html %}
-
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-  {% include header.html %}
-  <main id="main-content" class="page-content">
-    <div class="wrapper">
+<html lang="{{ site.lang }}">
+  {% include head.html %}
+  <body id="top">
+    <a class="skip" href="#main-content">Skip to content</a>
+    {% include header.html %}
+    <main id="main-content" tabindex="-1">
       {{ content }}
-    </div>
-    {% include content.html %}
-  </main>
-  {% include footer.html %}
-</body>
-
+    </main>
+    {% include footer.html %}
+  </body>
 </html>
