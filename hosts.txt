@@ -7540,8 +7540,6 @@
 127.0.0.1 adserver.pressboard.ca
 
 # [prfct.cc]
-127.0.0.1 cdn-assets.prfct.cc
-127.0.0.1 cdn-otf-cas.prfct.cc
 127.0.0.1 cdn-resources.prfct.cc
 
 # [pricespider.com]
