@@ -1,3 +1,4 @@
+import { describe, it } from "node:test";
 import { deepStrictEqual } from "node:assert";
 import { parseDomain } from "parse-domain";
 import { compare } from "../domain.js";

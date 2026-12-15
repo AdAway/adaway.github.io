@@ -1,0 +1,12 @@
+---
+layout: null
+sitemap: false
+---
+{%- capture hosts -%}{% include_relative hosts.txt %}{%- endcapture -%}
+{%- assign lines = hosts | newline_to_br | split: '<br />' -%}
+{%- for line in lines -%}
+  {%- assign fields = line | split: '#' | first | split: ' ' -%}
+  {%- if fields[1] and fields[1] != 'localhost' -%}
+    {{ fields[1] }}
+{% endif -%}
+{%- endfor -%}

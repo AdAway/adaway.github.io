@@ -1,29 +1,29 @@
-## AdAway
+# AdAway website
 
-AdAway is a free and open source ad blocker for Android using the hosts file.
+[Jekyll site](https://adaway.org/) and [default blocklist](hosts.txt) for the [AdAway Android app](https://github.com/AdAway/AdAway). All site assets are local.
 
-**Hosts file direct link:** https://raw.githubusercontent.com/AdAway/adaway.github.io/master/hosts.txt
+## Preview
 
-### Features
+With Ruby 3.4 and Bundler installed, run these commands and open [localhost:4000](http://localhost:4000/).
 
-- Open source and free software (GPLv3+)
-- Select your own sources of hosts files
-- Add exceptions to your allowlist when specific hosts need to be unblocked
-- Define extra hostnames in your blocklist
-- Add custom (hostname, IP) pairs in the redirection list
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-### Website
+Edit `index.html`, `export.html`, `_includes/` and `css/main.css`. Edit only `hosts.txt` for blocklist changes. Jekyll generates `domains.txt` automatically.
 
-This website is designed to be lightweight and privacy-respecting:
-- Built with Jekyll (static site generator)
-- No external frameworks or tracking
-- CSS compiled from SCSS
-- All assets self-hosted
+## Check changes
 
-### License
+With Node.js 24, run the following in a second terminal while the preview is running.
 
-The website content is licensed under GPL. The Jekyll theme is under MIT license. See [LICENSE.md](LICENSE.md) for details.
+```sh
+npm ci --prefix tools
+npm --prefix tools run validate
+npm --prefix tools test
+cd tools
+npx playwright install chromium
+npm run test:site
+```
 
-### Contributing
-
-This project is maintained by the AdAway team. Contributions are welcome!
+See [formatter instructions](tools/README.md) and [licenses](LICENSE.md).

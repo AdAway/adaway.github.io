@@ -1,75 +1,45 @@
 import { parseDomain, ParseResultType } from "parse-domain";
 
-const BLOCKED_IPS = ["127.0.0.1", "0.0.0.0"];
+export function parseHosts(text, { allowZero = false } = {}) {
+    const records = [];
+    const seen = new Set();
+    for (const [index, line] of text.split(/\r?\n/).entries()) {
+        const rule = line.split("#", 1)[0].trim();
+        if (!rule) continue;
 
-/**
- * Parse a hosts file line and extract domain information
- * @param {string} line - A line from the hosts file
- * @returns {object|undefined} Parsed domain result or undefined if invalid
- */
-function parse(line) {
-    const trimmedLine = line.trim();
-    
-    // Find matching blocked IP prefix
-    const matchedIp = BLOCKED_IPS.find(ip => trimmedLine.startsWith(`${ip} `));
-    if (!matchedIp) {
-        return;
-    }
-    
-    let host = trimmedLine.substring(matchedIp.length + 1);
-    
-    // Remove inline comments
-    const commentIndex = host.indexOf("#");
-    if (commentIndex !== -1) {
-        host = host.substring(0, commentIndex);
-    }
-    host = host.trim();
-    
-    if (!host) {
-        return;
-    }
-
-    const parseResult = parseDomain(host);
-    if (parseResult.type === ParseResultType.Invalid) {
-        console.log(`Failed to parse host: ${host}`);
-    } else if (parseResult.type === ParseResultType.Ip) {
-        console.log(`Skipping IP address: ${host}`);
-    } else if (parseResult.type === ParseResultType.Reserved) {
-        console.log(`Skipping reserved host: ${host}`);
-    } else {
-        return parseResult;
-    }
-}
-
-/**
- * Format parsed domains back into hosts file format
- * @param {Array} domains - Array of parsed domain objects
- * @returns {string} Formatted hosts file content
- */
-function format(domains) {
-    let content = "";
-    let lastDomain = null;
-    
-    for (const domain of domains) {
-        if (!lastDomain || !tldMatch(lastDomain, domain) || lastDomain.domain !== domain.domain) {
-            content += `\n# [${domain.domain}.${domain.topLevelDomains.join(".")}]\n`;
+        const [ip, hostname, extra] = rule.split(/\s+/);
+        const location = `hosts.txt:${index + 1}`;
+        if (ip !== "127.0.0.1" && ip !== "::1" && !(allowZero && ip === "0.0.0.0")) {
+            throw new Error(`${location} Expected a loopback address.`);
         }
-        content += `127.0.0.1 ${domain.hostname}\n`;
-        lastDomain = domain;
+        if (!hostname || extra) {
+            throw new Error(`${location} Expected exactly one hostname.`);
+        }
+        const key = `${ip} ${hostname.toLowerCase()}`;
+        if (seen.has(key)) throw new Error(`${location} Duplicate entry for ${hostname}.`);
+        seen.add(key);
+        if (hostname === "localhost") continue;
+
+        const domain = parseDomain(hostname);
+        if (domain.type !== ParseResultType.Listed || !domain.icann.domain ||
+            domain.hostname !== hostname || !/^[a-z0-9.-]+$/.test(hostname)) {
+            throw new Error(`${location} Invalid or unrecognized domain: ${hostname}`);
+        }
+        records.push({ ip, domain });
     }
-    
-    return content;
+    if (!records.length) throw new Error("No blocked domains found.");
+    return records;
 }
 
-/**
- * Check if two domains have matching TLDs
- * @param {object} a - First domain
- * @param {object} b - Second domain
- * @returns {boolean} True if TLDs match
- */
-function tldMatch(a, b) {
-    return a.topLevelDomains.length === b.topLevelDomains.length &&
-        a.topLevelDomains.every((val, index) => val === b.topLevelDomains[index]);
+export function format(records) {
+    let result = "";
+    let previous;
+    for (const { ip, domain } of records) {
+        const { domain: label, topLevelDomains } = domain.icann;
+        const apex = [label, ...topLevelDomains].join(".");
+        if (previous !== apex) result += `\n# [${apex}]\n`;
+        result += `${ip} ${domain.hostname}\n`;
+        previous = apex;
+    }
+    return result;
 }
-
-export { parse, format };

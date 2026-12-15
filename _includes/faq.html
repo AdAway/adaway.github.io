@@ -1,0 +1,26 @@
+<div>
+  <details id="requirements">
+    <summary>Where can I download AdAway?</summary>
+    <p>Get the stable release from <a href="{{ site.fdroid }}">F-Droid</a> for Android 8.0 or later. AdAway isn’t on Google Play. For Android 4.1 through 7.1, see the older version 4 builds in the <a href="{{ site.app_repo }}/releases">release archive</a>.</p>
+  </details>
+  <details>
+    <summary>Do I need root access?</summary>
+    <p>No. Choose VPN mode to filter requests locally on your device. Android allows only one active VPN at a time. On a rooted phone, you can use hosts mode instead, including with Magisk’s systemless hosts option.</p>
+  </details>
+  <details>
+    <summary>Why do I still see ads?</summary>
+    <p>Check that blocking is active and your sources are up to date. A proxy or a browser’s own DNS settings can bypass filtering. Use the <a href="{{ site.app_repo }}/wiki/LogDNS">DNS request log</a> to find which hosts an app contacts. Ads served from the same host as the content can’t be blocked separately.</p>
+  </details>
+  <details>
+    <summary>What if an app stops working?</summary>
+    <p>Pause blocking and try again. If the app works, check the <a href="{{ site.app_repo }}/wiki/ProblematicApps">known workarounds</a> or add the affected host to your allowlist.</p>
+  </details>
+  <details>
+    <summary>Where can I find more hosts sources?</summary>
+    <p>See the <a href="{{ site.app_repo }}/wiki/HostsSources">community list of hosts sources</a>. If you use a redirection list, enable redirection rules only for sources you trust.</p>
+  </details>
+  <details>
+    <summary>Can I import my old blocklist?</summary>
+    <p>Use the <a href="{{ '/export.html' | relative_url }}">host converter</a> to turn legacy rules into an AdAway JSON backup. You can also convert a backup to plain text.</p>
+  </details>
+</div>

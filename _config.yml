@@ -1,45 +1,46 @@
-# Site settings
 title: AdAway
-email: info@adaway.org
-description: >
-  AdAway is a free and open source ad blocker for Android. Block ads system-wide using hosts file or VPN-based filtering. No root required.
+tagline: Free, open source ad blocker for Android
+description: Block ads across Android apps and browsers with AdAway. Use a local VPN without root or a hosts file on rooted devices. Free and open source.
+url: https://adaway.org
 baseurl: ""
-url: "https://adaway.org"
-github_username: AdAway
-lang: en
-
-# SEO settings
-author: AdAway Team
-twitter:
-  username: AdAwayAndroid
-  card: summary_large_image
+lang: en-US
+author:
+  name: AdAway Team
+  type: Organization
+app_repo: https://github.com/AdAway/AdAway
+fdroid: https://f-droid.org/packages/org.adaway/
 social:
   name: AdAway
   links:
     - https://github.com/AdAway/AdAway
     - https://f-droid.org/packages/org.adaway/
 
-# Build settings
-markdown: kramdown
-kramdown:
-  input: GFM
-  syntax_highlighter: rouge
-  hard_wrap: false
-sass:
-  style: compressed
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+      image:
+        path: /assets/img/share.png
+        width: 1200
+        height: 630
+        alt: AdAway, a free and open source Android ad blocker
 
-# Plugins
 plugins:
   - jekyll-seo-tag
+  - jekyll-sitemap
 
-# Exclude from build
+strict_front_matter: true
+liquid:
+  error_mode: strict
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
   - LICENSE.md
   - tools/
+  - formatted-hosts.txt
   - node_modules/
-  - "*.log"
-  - package*.json
   - vendor/
+  - "*.log"

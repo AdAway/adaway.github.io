@@ -1,6 +1,6 @@
 # Licenses
 
-AdAway website is licensed under the GPLv3+ and it use a Jekyll theme is under the MIT license.  
+The website is licensed under GPLv3+ and the Jekyll theme under MIT. Barlow is distributed under the [SIL Open Font License](fonts/OFL.txt). The [blocklist](hosts.txt) has its own CC BY 3.0 license.
 
 ## Website content
 
@@ -704,4 +704,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-

@@ -6,3 +6,4 @@
 .bundle/
 vendor/
 node_modules/
+/formatted-hosts.txt

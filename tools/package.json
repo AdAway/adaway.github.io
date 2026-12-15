@@ -6,17 +6,19 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "mocha"
+    "test": "node --test",
+    "validate": "node validate.js",
+    "test:site": "node site.js"
   },
   "author": "Bruce BUJON",
   "license": "GPL-3.0-or-later",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22"
   },
   "dependencies": {
-    "parse-domain": "^8.0.2"
+    "parse-domain": "^8.4.2"
   },
   "devDependencies": {
-    "mocha": "^10.8.2"
+    "playwright": "^1.66.0"
   }
 }
