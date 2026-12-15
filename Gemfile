@@ -1,5 +1,6 @@
 source "https://rubygems.org"
 
+gem "bigdecimal" # Liquid 4 requires it on Ruby 3.4 and later.
 gem "jekyll", "~> 4.4"
 gem "webrick", "~> 1.9"
 
