@@ -19,6 +19,6 @@
     "parse-domain": "^8.4.2"
   },
   "devDependencies": {
-    "playwright": "^1.66.0"
+    "playwright": "^1.66.1"
   }
 }
