@@ -16,7 +16,7 @@
     "node": ">=22"
   },
   "dependencies": {
-    "parse-domain": "^8.4.2"
+    "parse-domain": "^8.5.0"
   },
   "devDependencies": {
     "playwright": "^1.66.0"
